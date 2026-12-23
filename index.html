@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michigan Opioid Settlement Funds: Local Governments Received vs. Expended</title>
+  <meta name="description" content="Explore how much opioid settlement money each Michigan local government has received and spent.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>Michigan opioid settlement funds</h1>
+  <p class="sub">How much each local government has received and spent. Search, filter and sort 279 counties, cities, townships and other subdivisions.</p>
+</header>
+
+<main class="layout">
+  <aside class="filters" aria-label="Filters">
+    <div class="field">
+      <label for="q">Search government or county</label>
+      <input id="q" type="search" placeholder="e.g. Detroit, Kent, Township" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="county">County</label>
+      <select id="county"></select>
+    </div>
+    <fieldset class="field">
+      <legend>Type of government</legend>
+      <div id="typeBoxes" class="checks"></div>
+    </fieldset>
+    <fieldset class="field">
+      <legend>Reporting status</legend>
+      <div id="statusBoxes" class="checks"></div>
+    </fieldset>
+    <div class="field">
+      <label for="minRec">Minimum received</label>
+      <select id="minRec">
+        <option value="0">Any amount</option>
+        <option value="10000">$10,000+</option>
+        <option value="100000">$100,000+</option>
+        <option value="1000000">$1 million+</option>
+        <option value="5000000">$5 million+</option>
+      </select>
+    </div>
+    <div class="field">
+      <span class="label">Share of money spent</span>
+      <div id="buckets" class="buckets"></div>
+    </div>
+    <button id="reset" type="button" class="btn">Reset filters</button>
+  </aside>
+
+  <section class="content">
+    <div id="kpis" class="kpis" aria-live="polite"></div>
+    <p id="scopeNote" class="scope"></p>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-gov" data-view="gov" type="button">Governments</button>
+      <button role="tab" id="tab-county" data-view="county" type="button">By county</button>
+    </div>
+
+    <div id="view-gov">
+      <div class="card">
+        <div class="card-head">
+          <h2 id="chartTitle">Top governments</h2>
+          <div class="inline-controls">
+            <label>Rank by
+              <select id="chartMetric">
+                <option value="received">Money received</option>
+                <option value="expended">Money expended</option>
+                <option value="balance">Unspent balance</option>
+              </select>
+            </label>
+            <label>Show
+              <select id="chartN"><option>10</option><option selected>15</option><option>25</option></select>
+            </label>
+          </div>
+        </div>
+        <div class="legend"><span class="sw spent"></span>Expended <span class="sw bal"></span>Unspent balance <span class="sw over"></span>Spent more than received</div>
+        <div id="chart" class="bars"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>All matching governments <span id="count" class="muted"></span></h2>
+          <div class="inline-controls">
+            <label>Rows
+              <select id="pageSize"><option>25</option><option>50</option><option>100</option><option value="9999">All</option></select>
+            </label>
+            <button id="csv" type="button" class="btn">Download CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="govTable"></table></div>
+        <div id="pager" class="pager"></div>
+      </div>
+    </div>
+
+    <div id="view-county" hidden>
+      <div class="card">
+        <div class="card-head"><h2>Totals by county <span class="muted">(uses all filters except County)</span></h2></div>
+        <p class="muted small">Governments that straddle more than one county are grouped as “Multi-county” to avoid double counting. Select a county row to see its governments.</p>
+        <div class="table-wrap"><table id="countyTable"></table></div>
+      </div>
+    </div>
+
+    <footer class="notes">
+      <h2>About these data</h2>
+      <ul>
+        <li>Figures come from the workbook <code id="srcFile"></code> (data.js built <span id="gen"></span>). Verify against the original source before publication.</li>
+        <li>The default view matches the rows left visible in the source workbook. Its totals are <strong>$212,415,337.34</strong> received and <strong>$33,765,364.62</strong> expended. Rows the workbook hid (flagged “Information needs follow up,” non-participating, or reallocated) can be added with the reporting-status filters.</li>
+        <li>“Percent spent” is calculated as expended ÷ received. Values above 100% (expended exceeds received) mostly appear on rows the source flags for follow-up, and may reflect reporting or timing differences.</li>
+        <li>“No data reported” means the source lists no received or expended amounts for that government. It is not the same as $0 spent.</li>
+      </ul>
+    </footer>
+  </section>
+</main>
+
+<dialog id="detail"></dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
